@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Service Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; padding: 20px; display: flex; justify-content: center; }
+        .chat-box { width: 100%; max-width: 400px; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); padding: 20px; margin-top: 20px; }
+        .messages { height: 300px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 4px; }
+        .input-area { display: flex; }
+        .input-area input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .input-area button { padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; margin-left: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="chat-box">
+    <h3>Customer Support Bot</h3>
+    <div class="messages" id="chat-messages">
+        <p><strong>Bot:</strong> Hello! How can I help you today?<br>(Try typing: <b>hours</b>, <b>refund</b>, <b>status</b>, or <b>hi</b>)</p>
+    </div>
+    <div class="input-area">
+        <input type="text" id="user-input" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    function sendMessage() {
+        let inputField = document.getElementById('user-input');
+        let messageText = inputField.value.trim().toLowerCase();
+        if(messageText === "") return;
+
+        let chatMessages = document.getElementById('chat-messages');
+        chatMessages.innerHTML += `<p><strong>You:</strong> ${inputField.value}</p>`;
+        
+        let botResponse = "I'm sorry, I didn't understand that. Can you please try again?";
+        
+        if(messageText.includes('hours') || messageText.includes('timing')) {
+            botResponse = "Our working hours are Monday to Friday, 9 AM to 6 PM.";
+        } else if(messageText.includes('refund') || messageText.includes('money')) {
+            botResponse = "Refunds take 5-7 business days to process to your original payment method.";
+        } else if(messageText.includes('status') || messageText.includes('order')) {
+            botResponse = "Please provide your Order ID so I can check the delivery status for you.";
+        } else if(messageText.includes('hello') || messageText.includes('hi')) {
+            botResponse = "Hi there! How can I assist you today?";
+        }
+
+        setTimeout(() => {
+            chatMessages.innerHTML += `<p style="color: #007bff;"><strong>Bot:</strong> ${botResponse}</p>`;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 500);
+
+        inputField.value = "";
+    }
+</script>
+</body>
+</html>
